@@ -11,10 +11,11 @@ import {
   Gear, 
   Crown,
   Sparkle,
-  ShieldCheck
+  ShieldCheck,
+  GraduationCap
 } from '@phosphor-icons/react'
 
-type DashboardView = 'home' | 'reviews' | 'ai-assistant' | 'circles' | 'saved' | 'settings' | 'profile' | 'moderation'
+type DashboardView = 'home' | 'reviews' | 'ai-assistant' | 'circles' | 'saved' | 'settings' | 'profile' | 'moderation' | 'training'
 
 interface DashboardSidebarProps {
   onNavigate?: () => void
@@ -30,6 +31,7 @@ export function DashboardSidebar({ onNavigate }: DashboardSidebarProps) {
     { id: 'reviews', label: 'My Reviews', icon: Star },
     { id: 'ai-assistant', label: 'AI Assistant', icon: Brain },
     { id: 'circles', label: 'My Circles', icon: Users },
+    { id: 'training', label: 'Training Program', icon: GraduationCap },
     { id: 'saved', label: 'Saved Content', icon: BookmarkSimple },
     { id: 'settings', label: 'Settings', icon: Gear },
   ]

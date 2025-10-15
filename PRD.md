@@ -8,9 +8,16 @@
 3. **Community-driven** - Warm, inclusive atmosphere that emphasizes collective growth and "Ekta Hi Bal Hai" (Unity is Strength)
 
 **Complexity Level**: Light Application (multiple features with basic state)
-  - Features landing page, navigation, language switching, comprehensive authentication system, multi-step onboarding wizard, fully functional user dashboard with sidebar navigation, profile management, settings, AI assistant, reviews management, community circles with networking, mentorship matching, saved content, and responsive design with animated elements
+  - Features landing page, navigation, language switching, comprehensive authentication system, multi-step onboarding wizard, fully functional user dashboard with sidebar navigation, profile management, settings, AI assistant, reviews management, community circles with networking, mentorship matching, saved content, entrepreneurship training program with application flow, student dashboard, admin portal, CSR partner portal, and responsive design with animated elements
 
 ## Essential Features
+
+### Entrepreneurship Training Program
+- **Functionality**: Complete entrepreneurship training ecosystem with program homepage, multi-step application flow, student learning dashboard, admin management portal, and CSR partner impact tracking
+- **Purpose**: Enable aspiring entrepreneurs to access free, high-quality training funded by CSR partners, track their learning journey, submit capstone projects, and earn certificates while providing comprehensive management tools for administrators and transparent impact reporting for CSR partners
+- **Trigger**: User navigates to Training Program from dashboard sidebar or clicks Apply on training homepage
+- **Progression**: Browse training homepage → View program structure/timeline → Read success stories → Check upcoming batches → Apply (eligibility check → application form → confirmation) → Access student dashboard → View weekly content → Watch lectures → Submit assignments → Participate in discussions → Complete capstone project → Earn certificate → Share on LinkedIn
+- **Success criteria**: Full-featured training platform with attractive hero section with CSR badges and gradient background, animated value propositions with icons, interactive 10-week timeline with expandable week details, success story carousel with testimonial cards and video modal placeholders, upcoming batches table with city filtering, search functionality, and real-time seat availability indicators, CSR partners logo cloud with partnership CTA, multi-step application flow with eligibility validation (age 18+, word count for motivation), comprehensive application form with business idea questions, file upload interface for resume/portfolio, animated confirmation page with next steps, student dashboard with progress tracking (% complete bar), upcoming session widget with Zoom join button, weekly content sections with video lecture lists showing duration and completion status, assignment submission interface with mentor feedback display, capstone project milestone tracker with status indicators, certificate eligibility checklist showing completion requirements, downloadable certificate with LinkedIn sharing, admin dashboard with applications table (approve/reject actions), student roster with progress bars and attendance tracking, content management interface for uploading lectures/assignments, analytics showing completion rates and engagement metrics, CSR partner portal with impact metrics (students trained, businesses started, jobs created, economic value), ROI calculator showing investment multiplier, recent success stories feed, branding benefits section, compliance report downloads, and responsive mobile-optimized layouts throughout
 
 ### Community Circles & Networking
 - **Functionality**: Comprehensive community features with circles browsing, circle detail pages with feeds/posts, circle creation, mentorship matching, and mentorship dashboard
@@ -169,6 +176,7 @@ Animations should feel purposeful and polished - subtle enough to enhance withou
   - Value Props: Shield (Trust), Sparkles (AI), UsersThree (Community)
   - Social: GithubLogo, TwitterLogo, LinkedinLogo, InstagramLogo
   - Actions: SignIn, UserPlus, CaretDown, List (mobile menu)
+  - Training: Rocket (Apply), TrendUp (Growth), CurrencyInr (Revenue), Certificate (Credentials), Video (Lectures), Upload (Assignments), CheckCircle (Completion), Play (Watch), CalendarBlank (Schedule), Building (Partners), Handshake (Partnership)
 - **Spacing**: 
   - Section padding: py-16 md:py-24 (vertical breathing room)
   - Container max-width: max-w-7xl mx-auto px-4 sm:px-6 lg:px-8
