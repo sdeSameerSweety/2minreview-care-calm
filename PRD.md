@@ -8,9 +8,16 @@
 3. **Community-driven** - Warm, inclusive atmosphere that emphasizes collective growth and "Ekta Hi Bal Hai" (Unity is Strength)
 
 **Complexity Level**: Light Application (multiple features with basic state)
-  - Features landing page, navigation, language switching, comprehensive authentication system, multi-step onboarding wizard, and responsive design with animated elements
+  - Features landing page, navigation, language switching, comprehensive authentication system, multi-step onboarding wizard, fully functional user dashboard with sidebar navigation, profile management, settings, AI assistant, reviews management, circles/community features, saved content, and responsive design with animated elements
 
 ## Essential Features
+
+### User Dashboard & Profile Management
+- **Functionality**: Comprehensive dashboard with sidebar navigation, profile management, settings, and feature pages (Reviews, AI Assistant, Circles, Saved Content)
+- **Purpose**: Provide users with a centralized hub to manage their account, access platform features, and track their progress
+- **Trigger**: User logs in and completes onboarding
+- **Progression**: Login → View dashboard home → Navigate via sidebar → Access specific features (Reviews, AI, Circles, etc.) → Manage profile/settings
+- **Success criteria**: Fully functional dashboard with smooth navigation, responsive design, real-time stats display, working AI assistant with query limits, profile editing capabilities, comprehensive settings management, and intuitive UX across all sections
 
 ### Authentication System
 - **Functionality**: Complete authentication flow with sign in, sign up, forgot password, and social login options
