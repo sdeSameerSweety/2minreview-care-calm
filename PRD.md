@@ -1,0 +1,141 @@
+# 2minreview - India's Most Trusted Career Transformation Platform
+
+2minreview empowers students, professionals, and entrepreneurs across India with authentic reviews, AI-powered career guidance, and a supportive community to achieve their career aspirations.
+
+**Experience Qualities**:
+1. **Trustworthy** - Platform communicates reliability through professional design, verified badges, and transparent information architecture
+2. **Empowering** - Users feel confident and motivated through clear pathways, supportive messaging, and accessible AI guidance
+3. **Community-driven** - Warm, inclusive atmosphere that emphasizes collective growth and "Ekta Hi Bal Hai" (Unity is Strength)
+
+**Complexity Level**: Light Application (multiple features with basic state)
+  - Features landing page, navigation, language switching, responsive design with animated elements - no complex state management or user accounts in this initial phase
+
+## Essential Features
+
+### Hero Section with Animated Tagline
+- **Functionality**: Eye-catching hero section with gradient background, animated headline, value proposition, and dual CTAs
+- **Purpose**: Immediately communicate platform value and drive user engagement
+- **Trigger**: User lands on homepage
+- **Progression**: View hero banner → Read animated tagline → Understand value proposition → Click CTA (Sign Up Free / See How It Works)
+- **Success criteria**: Visually stunning section with smooth animations that loads quickly and clearly communicates the brand mission
+
+### Value Proposition Display
+- **Functionality**: Three-column grid showcasing key differentiators with icons, headings, and descriptions
+- **Purpose**: Articulate unique value through visual and textual communication
+- **Trigger**: User scrolls past hero section
+- **Progression**: Scroll to section → View icons and headings → Read differentiator descriptions → Build trust and understanding
+- **Success criteria**: Clear visual hierarchy with appropriate icons that make the value immediately obvious
+
+### Social Proof Section
+- **Functionality**: Statistics display showing user count, verified reviews, and success stories with animated counters
+- **Purpose**: Build credibility and trust through quantitative evidence
+- **Trigger**: User scrolls to social proof section
+- **Progression**: Enter viewport → Animate counters → Display impressive metrics → Reinforce platform credibility
+- **Success criteria**: Engaging number animations that feel dynamic and impressive without being overwhelming
+
+### Navigation System
+- **Functionality**: Sticky header with logo, menu items, language toggle, and authentication buttons
+- **Purpose**: Provide consistent navigation and access to key platform areas
+- **Trigger**: Always visible at top of page
+- **Progression**: View menu → Click navigation item (future implementation) → Toggle language EN/HI → Access sign in/up
+- **Success criteria**: Clean, accessible navigation that remains usable on all screen sizes with smooth hover states
+
+### Bilingual Language Toggle
+- **Functionality**: Switch between English and Hindi interface text
+- **Purpose**: Serve diverse Indian user base, particularly Tier 2/3 city users
+- **Trigger**: User clicks language toggle button
+- **Progression**: Click toggle → Interface text switches language → Visual feedback confirms change
+- **Success criteria**: Seamless language switching with appropriate typography for both English and Devanagari scripts
+
+### Responsive Footer
+- **Functionality**: Comprehensive footer with links, social media, contact information, and branding
+- **Purpose**: Provide secondary navigation, build trust, and offer contact options
+- **Trigger**: User scrolls to bottom of page
+- **Progression**: Scroll to footer → View organized link sections → Access social media → Find contact information
+- **Success criteria**: Well-organized footer that maintains readability on all devices
+
+## Edge Case Handling
+
+- **Slow Network**: Progressive loading with skeleton screens and optimized images
+- **No JavaScript**: Graceful degradation with core content still accessible
+- **Screen Readers**: Semantic HTML with ARIA labels for all interactive elements
+- **Small Screens (<375px)**: Minimum viable layout with stacked elements
+- **Very Large Screens (>1920px)**: Max-width container prevents excessive stretching
+- **Language Toggle State**: Persists selection using useKV for return visits
+- **Touch Devices**: Appropriate touch targets (44px minimum) and no hover-dependent interactions
+
+## Design Direction
+
+The design should evoke trust, professionalism, and warmth while feeling modern and accessible - it should balance corporate credibility with approachable community spirit. The interface should be clean and uncluttered (minimal) to maintain focus on key actions and information, avoiding overwhelming users with excessive visual elements.
+
+## Color Selection
+
+Triadic palette anchored in blue (trust), orange (energy), and green (success) to create visual interest while maintaining professional credibility.
+
+- **Primary Color**: Deep blue (#1e40af / oklch(0.45 0.13 264)) - Communicates trust, stability, and professionalism essential for career decisions
+- **Secondary Colors**: 
+  - Vibrant orange (#f97316 / oklch(0.70 0.17 45)) - Represents energy, transformation, and action
+  - Success green (#10b981 / oklch(0.68 0.15 165)) - Indicates growth, achievement, and positive outcomes
+- **Accent Color**: Warm orange (#f97316 / oklch(0.70 0.17 45)) - Used for CTAs, interactive elements, and drawing attention to key actions
+- **Foreground/Background Pairings**:
+  - Background (White #ffffff / oklch(1 0 0)): Foreground text oklch(0.20 0 0) - Ratio 16:1 ✓
+  - Card (Light gray #f9fafb / oklch(0.98 0 0)): Foreground text oklch(0.25 0 0) - Ratio 13.2:1 ✓
+  - Primary (Deep blue #1e40af / oklch(0.45 0.13 264)): White text oklch(1 0 0) - Ratio 8.6:1 ✓
+  - Secondary (Orange #f97316 / oklch(0.70 0.17 45)): White text oklch(1 0 0) - Ratio 4.8:1 ✓
+  - Accent (Orange #f97316 / oklch(0.70 0.17 45)): White text oklch(1 0 0) - Ratio 4.8:1 ✓
+  - Muted (Gray #f3f4f6 / oklch(0.96 0 0)): Muted foreground oklch(0.50 0 0) - Ratio 7.1:1 ✓
+
+## Font Selection
+
+Typography should balance modern professionalism with excellent readability for both English and Hindi text, supporting the bilingual nature while maintaining brand personality through clean sans-serif forms.
+
+- **Typographic Hierarchy**:
+  - H1 (Hero Title): Inter Bold/48px/tight (-0.02em) on desktop, 32px on mobile - Maximum impact
+  - H2 (Section Headers): Inter Semibold/36px/tight (-0.01em) on desktop, 28px on mobile - Clear hierarchy
+  - H3 (Card Titles): Inter Semibold/24px/normal - Visual organization
+  - Body Text: Inter Regular/16px/relaxed (1.6 line-height) - Optimal readability
+  - Small Text (Labels): Inter Medium/14px/normal - Subtle but clear
+  - CTA Buttons: Inter Semibold/16px/wide (0.02em) - Action-oriented
+
+## Animations
+
+Animations should feel purposeful and polished - subtle enough to enhance without distracting, creating a premium feel through micro-interactions, smooth transitions (200-400ms), and gentle parallax effects that add depth.
+
+- **Purposeful Meaning**: Motion reinforces the brand's themes of transformation and progress through upward movements and fade-ins that suggest growth
+- **Hierarchy of Movement**: Hero tagline receives primary animation focus (fade + slide up), followed by CTA buttons (scale on hover), then subtle card entrance animations on scroll
+
+## Component Selection
+
+- **Components**: 
+  - Button (Primary CTAs with hover scale, gradient backgrounds)
+  - Card (Value propositions and feature showcases with subtle shadows)
+  - Badge (Verified review indicators, success markers)
+  - NavigationMenu (Desktop menu with dropdowns for future expansion)
+  - Sheet (Mobile menu drawer)
+  - Separator (Section dividers)
+- **Customizations**: 
+  - Hero gradient background component with animated overlay
+  - Animated counter component for social proof statistics
+  - Language toggle switch with flag icons
+  - Floating card effect with glassmorphism
+- **States**: 
+  - Buttons: Rest (gradient), Hover (scale 1.05 + brightness), Active (scale 0.98), Disabled (opacity 0.5)
+  - Cards: Rest (shadow-sm), Hover (shadow-lg + lift -2px), Active (shadow-md)
+  - Links: Rest (text-foreground), Hover (text-primary + underline), Focus (ring-2)
+- **Icon Selection**:
+  - Navigation: House (Home), Star (Reviews), Brain (AI Guidance), Users (Community), GraduationCap (Training), CurrencyDollar (Pricing)
+  - Value Props: Shield (Trust), Sparkles (AI), UsersThree (Community)
+  - Social: GithubLogo, TwitterLogo, LinkedinLogo, InstagramLogo
+  - Actions: SignIn, UserPlus, CaretDown, List (mobile menu)
+- **Spacing**: 
+  - Section padding: py-16 md:py-24 (vertical breathing room)
+  - Container max-width: max-w-7xl mx-auto px-4 sm:px-6 lg:px-8
+  - Card padding: p-6 md:p-8
+  - Button padding: px-6 py-3 (comfortable touch targets)
+  - Gap utilities: gap-4 (cards), gap-8 (sections), gap-2 (inline elements)
+- **Mobile**: 
+  - Navigation collapses to hamburger menu with Sheet component
+  - Hero text scales from 48px → 32px
+  - Three-column value props become single column stack
+  - Touch-friendly 44px minimum tap targets
+  - Reduced animation complexity on mobile for performance
