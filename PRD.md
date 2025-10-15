@@ -8,9 +8,16 @@
 3. **Community-driven** - Warm, inclusive atmosphere that emphasizes collective growth and "Ekta Hi Bal Hai" (Unity is Strength)
 
 **Complexity Level**: Light Application (multiple features with basic state)
-  - Features landing page, navigation, language switching, comprehensive authentication system, multi-step onboarding wizard, fully functional user dashboard with sidebar navigation, profile management, settings, AI assistant, reviews management, circles/community features, saved content, and responsive design with animated elements
+  - Features landing page, navigation, language switching, comprehensive authentication system, multi-step onboarding wizard, fully functional user dashboard with sidebar navigation, profile management, settings, AI assistant, reviews management, community circles with networking, mentorship matching, saved content, and responsive design with animated elements
 
 ## Essential Features
+
+### Community Circles & Networking
+- **Functionality**: Comprehensive community features with circles browsing, circle detail pages with feeds/posts, circle creation, mentorship matching, and mentorship dashboard
+- **Purpose**: Build community connections, enable knowledge sharing, and facilitate professional networking through circles and 1:1 mentorship
+- **Trigger**: User navigates to Circles from dashboard sidebar
+- **Progression**: Browse circles with search/filters → Join circles → View circle detail page → Post content → Comment/like posts → Create new circle → Find mentors → Request mentorship → Track sessions
+- **Success criteria**: Full-featured circles system with advanced filtering (type, size, activity, topics), circle cards with member count/activity indicators/verification badges, detailed circle pages with tabs (Feed, Members, Events, Resources, About), post composer with media attachment options, real-time like/comment functionality, create circle modal with approval workflow, mentor profile cards with ratings/expertise/availability, mentorship request form, mentorship dashboard with upcoming/completed sessions, and responsive layouts optimized for mobile
 
 ### Review System & Content Display
 - **Functionality**: Comprehensive review browsing, writing, and management system with filtering, rating, and verification
