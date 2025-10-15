@@ -95,3 +95,25 @@
   background-size: 200% 200%;
   animation: gradient-shift 8s ease infinite;
 }
+
+.prose code {
+  background-color: oklch(0.96 0 0);
+  padding: 0.2em 0.4em;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+}
+
+.prose pre {
+  background-color: oklch(0.20 0 0);
+  color: oklch(0.95 0 0);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+}
+
+.prose pre code {
+  background-color: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}

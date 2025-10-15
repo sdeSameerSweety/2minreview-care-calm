@@ -24,7 +24,14 @@
 - **Purpose**: Provide users with a centralized hub to manage their account, access platform features, and track their progress
 - **Trigger**: User logs in and completes onboarding
 - **Progression**: Login → View dashboard home → Navigate via sidebar → Access specific features (Reviews, AI, Circles, etc.) → Manage profile/settings
-- **Success criteria**: Fully functional dashboard with smooth navigation, responsive design, real-time stats display, working AI assistant with query limits, profile editing capabilities, comprehensive settings management, and intuitive UX across all sections
+- **Success criteria**: Fully functional dashboard with smooth navigation, responsive design, real-time stats display, comprehensive AI assistant with chat interface, voice mode, roadmap generator, usage tracking, upgrade prompts, and insights dashboard, profile editing capabilities, comprehensive settings management, and intuitive UX across all sections
+
+### AI Assistant Interface
+- **Functionality**: Sophisticated AI-powered career guidance system with chat interface, voice mode, career roadmap generator, usage tracking, and analytics
+- **Purpose**: Provide personalized career guidance, college selection advice, exam preparation help, and skill development recommendations through conversational AI
+- **Trigger**: User navigates to AI Assistant from dashboard sidebar
+- **Progression**: Open AI Assistant → View chat history sidebar → Start/select conversation → Ask questions via text or voice → Receive AI responses with markdown support → Provide feedback (helpful/not helpful) → Create career roadmap → View roadmap phases → Track progress → View insights dashboard → Manage usage limits → Upgrade to premium for unlimited access
+- **Success criteria**: Full-featured AI assistant with persistent chat history grouped by date, real-time streaming responses, markdown rendering with code syntax highlighting, copy functionality, feedback buttons, voice mode with speech-to-text and text-to-speech in English/Hindi, animated waveform visualization, career roadmap generator with multi-step form, timeline visualization with expandable phases, progress tracking, usage limit tracking (50 text/5 voice for free, unlimited for premium), upgrade modal with feature comparison, and responsive design that works on mobile with full-screen voice interface
 
 ### Authentication System
 - **Functionality**: Complete authentication flow with sign in, sign up, forgot password, and social login options
