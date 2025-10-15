@@ -7,13 +7,16 @@ import { SocialProof } from './components/SocialProof'
 import { Footer } from './components/Footer'
 import { AuthContainer } from './components/auth/AuthContainer'
 import { Dashboard } from './components/Dashboard'
+import { ReviewsBrowser } from './components/ReviewsBrowser'
 import { Language } from './lib/translations'
 import { useAuth } from './lib/auth'
 import { Toaster } from 'sonner'
 
+type View = 'home' | 'reviews' | 'auth' | 'dashboard'
+
 function App() {
   const [language, setLanguage] = useKV<Language>('language', 'en')
-  const [showAuth, setShowAuth] = useState(false)
+  const [view, setView] = useState<View>('home')
   const { isAuthenticated } = useAuth()
 
   const toggleLanguage = () => {
@@ -23,10 +26,18 @@ function App() {
   const currentLang = language || 'en'
 
   const handleAuthComplete = () => {
-    setShowAuth(false)
+    setView('dashboard')
   }
 
-  if (showAuth && !isAuthenticated) {
+  const handleNavClick = (navView: View) => {
+    if (navView === 'dashboard' && !isAuthenticated) {
+      setView('auth')
+    } else {
+      setView(navView)
+    }
+  }
+
+  if (view === 'auth' && !isAuthenticated) {
     return (
       <>
         <AuthContainer onAuthComplete={handleAuthComplete} />
@@ -35,10 +46,19 @@ function App() {
     )
   }
 
-  if (isAuthenticated) {
+  if (isAuthenticated || view === 'dashboard') {
     return (
       <>
         <Dashboard />
+        <Toaster position="top-center" richColors />
+      </>
+    )
+  }
+
+  if (view === 'reviews') {
+    return (
+      <>
+        <ReviewsBrowser />
         <Toaster position="top-center" richColors />
       </>
     )
@@ -50,10 +70,11 @@ function App() {
         <Navbar 
           language={currentLang} 
           onLanguageToggle={toggleLanguage}
-          onSignInClick={() => setShowAuth(true)}
+          onSignInClick={() => handleNavClick('auth')}
+          onReviewsClick={() => handleNavClick('reviews')}
         />
         <main className="flex-1">
-          <HeroSection language={currentLang} onSignUpClick={() => setShowAuth(true)} />
+          <HeroSection language={currentLang} onSignUpClick={() => handleNavClick('auth')} />
           <ValueProposition language={currentLang} />
           <SocialProof language={currentLang} />
         </main>

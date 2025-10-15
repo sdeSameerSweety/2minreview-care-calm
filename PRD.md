@@ -12,6 +12,13 @@
 
 ## Essential Features
 
+### Review System & Content Display
+- **Functionality**: Comprehensive review browsing, writing, and management system with filtering, rating, and verification
+- **Purpose**: Enable users to discover authentic reviews and share their experiences with detailed multi-dimensional feedback
+- **Trigger**: User clicks "Reviews" in navigation or "Write Review" from dashboard
+- **Progression**: Browse reviews with filters → Select review to view details → Vote helpful/unhelpful → Write comment → Navigate to related reviews OR Write review → Select entity → Rate overall and dimensions → Share experience → Upload media → Submit verification docs → Review and submit
+- **Success criteria**: Fully functional review system with advanced filtering (entity type, rating, verification status, language), star ratings with half-star support, dimension-specific ratings per entity type, multi-step review submission wizard with validation, media uploads, verification document handling, voting system, comments, related reviews suggestions, and responsive card-based layouts
+
 ### User Dashboard & Profile Management
 - **Functionality**: Comprehensive dashboard with sidebar navigation, profile management, settings, and feature pages (Reviews, AI Assistant, Circles, Saved Content)
 - **Purpose**: Provide users with a centralized hub to manage their account, access platform features, and track their progress

@@ -10,10 +10,11 @@ import {
   BookmarkSimple, 
   Gear, 
   Crown,
-  Sparkle
+  Sparkle,
+  ShieldCheck
 } from '@phosphor-icons/react'
 
-type DashboardView = 'home' | 'reviews' | 'ai-assistant' | 'circles' | 'saved' | 'settings' | 'profile'
+type DashboardView = 'home' | 'reviews' | 'ai-assistant' | 'circles' | 'saved' | 'settings' | 'profile' | 'moderation'
 
 interface DashboardSidebarProps {
   onNavigate?: () => void
@@ -22,6 +23,7 @@ interface DashboardSidebarProps {
 export function DashboardSidebar({ onNavigate }: DashboardSidebarProps) {
   const [currentView, setCurrentView] = useKV<DashboardView>('dashboard_view', 'home')
   const [userTier] = useKV<'free' | 'premium'>('user_tier', 'free')
+  const [isAdmin] = useKV<boolean>('is_admin', false)
 
   const navItems = [
     { id: 'home', label: 'Dashboard', icon: House },
@@ -30,6 +32,10 @@ export function DashboardSidebar({ onNavigate }: DashboardSidebarProps) {
     { id: 'circles', label: 'My Circles', icon: Users },
     { id: 'saved', label: 'Saved Content', icon: BookmarkSimple },
     { id: 'settings', label: 'Settings', icon: Gear },
+  ]
+
+  const adminItems = [
+    { id: 'moderation', label: 'Review Moderation', icon: ShieldCheck },
   ]
 
   const handleNavigate = (view: DashboardView) => {
@@ -73,6 +79,34 @@ export function DashboardSidebar({ onNavigate }: DashboardSidebarProps) {
             </Button>
           )
         })}
+
+        {isAdmin && (
+          <>
+            <Separator className="my-2" />
+            <div className="px-3 py-2">
+              <p className="text-xs font-semibold text-muted-foreground">Admin</p>
+            </div>
+            {adminItems.map((item) => {
+              const Icon = item.icon
+              const isActive = currentView === item.id
+              
+              return (
+                <Button
+                  key={item.id}
+                  variant={isActive ? 'secondary' : 'ghost'}
+                  className={cn(
+                    'w-full justify-start gap-3',
+                    isActive && 'bg-primary/10 text-primary hover:bg-primary/15'
+                  )}
+                  onClick={() => handleNavigate(item.id as DashboardView)}
+                >
+                  <Icon size={20} weight={isActive ? 'fill' : 'regular'} />
+                  <span>{item.label}</span>
+                </Button>
+              )
+            })}
+          </>
+        )}
       </nav>
 
       <Separator />

@@ -18,19 +18,20 @@ interface NavbarProps {
   language: Language
   onLanguageToggle: () => void
   onSignInClick?: () => void
+  onReviewsClick?: () => void
 }
 
-export function Navbar({ language, onLanguageToggle, onSignInClick }: NavbarProps) {
+export function Navbar({ language, onLanguageToggle, onSignInClick, onReviewsClick }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false)
   const t = translations[language]
 
   const menuItems = [
-    { label: t.nav.home, icon: House },
-    { label: t.nav.reviews, icon: Star },
-    { label: t.nav.aiGuidance, icon: Brain },
-    { label: t.nav.community, icon: Users },
-    { label: t.nav.training, icon: GraduationCap },
-    { label: t.nav.pricing, icon: CurrencyDollar },
+    { label: t.nav.home, icon: House, onClick: undefined },
+    { label: t.nav.reviews, icon: Star, onClick: onReviewsClick },
+    { label: t.nav.aiGuidance, icon: Brain, onClick: undefined },
+    { label: t.nav.community, icon: Users, onClick: undefined },
+    { label: t.nav.training, icon: GraduationCap, onClick: undefined },
+    { label: t.nav.pricing, icon: CurrencyDollar, onClick: undefined },
   ]
 
   return (
@@ -48,6 +49,7 @@ export function Navbar({ language, onLanguageToggle, onSignInClick }: NavbarProp
             {menuItems.map((item) => (
               <button
                 key={item.label}
+                onClick={item.onClick}
                 className="flex items-center gap-2 text-sm font-medium text-foreground/80 hover:text-primary transition-colors duration-200"
               >
                 <item.icon size={18} weight="regular" />
@@ -93,8 +95,11 @@ export function Navbar({ language, onLanguageToggle, onSignInClick }: NavbarProp
                   {menuItems.map((item) => (
                     <button
                       key={item.label}
+                      onClick={() => {
+                        setIsOpen(false)
+                        item.onClick?.()
+                      }}
                       className="flex items-center gap-3 text-base font-medium text-foreground/80 hover:text-primary transition-colors duration-200 py-2"
-                      onClick={() => setIsOpen(false)}
                     >
                       <item.icon size={20} weight="regular" />
                       {item.label}
