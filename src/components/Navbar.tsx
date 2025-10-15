@@ -17,9 +17,10 @@ import { Language, translations } from '@/lib/translations'
 interface NavbarProps {
   language: Language
   onLanguageToggle: () => void
+  onSignInClick?: () => void
 }
 
-export function Navbar({ language, onLanguageToggle }: NavbarProps) {
+export function Navbar({ language, onLanguageToggle, onSignInClick }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false)
   const t = translations[language]
 
@@ -66,11 +67,11 @@ export function Navbar({ language, onLanguageToggle }: NavbarProps) {
             </Button>
 
             <div className="hidden md:flex items-center gap-2">
-              <Button variant="ghost" size="sm">
+              <Button variant="ghost" size="sm" onClick={onSignInClick}>
                 <SignIn size={18} weight="regular" className="mr-2" />
                 {t.nav.signIn}
               </Button>
-              <Button size="sm" className="bg-gradient-to-r from-primary to-primary/80 hover:opacity-90">
+              <Button size="sm" className="bg-gradient-to-r from-primary to-primary/80 hover:opacity-90" onClick={onSignInClick}>
                 <UserPlus size={18} weight="regular" className="mr-2" />
                 {t.nav.signUp}
               </Button>
@@ -101,11 +102,17 @@ export function Navbar({ language, onLanguageToggle }: NavbarProps) {
                   ))}
 
                   <div className="border-t border-border mt-4 pt-4 space-y-2">
-                    <Button variant="outline" className="w-full justify-start">
+                    <Button variant="outline" className="w-full justify-start" onClick={() => {
+                      setIsOpen(false)
+                      onSignInClick?.()
+                    }}>
                       <SignIn size={18} weight="regular" className="mr-2" />
                       {t.nav.signIn}
                     </Button>
-                    <Button className="w-full justify-start bg-gradient-to-r from-primary to-primary/80">
+                    <Button className="w-full justify-start bg-gradient-to-r from-primary to-primary/80" onClick={() => {
+                      setIsOpen(false)
+                      onSignInClick?.()
+                    }}>
                       <UserPlus size={18} weight="regular" className="mr-2" />
                       {t.nav.signUp}
                     </Button>

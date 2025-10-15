@@ -4,9 +4,10 @@ import { Language, translations } from '@/lib/translations'
 
 interface HeroSectionProps {
   language: Language
+  onSignUpClick?: () => void
 }
 
-export function HeroSection({ language }: HeroSectionProps) {
+export function HeroSection({ language, onSignUpClick }: HeroSectionProps) {
   const t = translations[language]
 
   return (
@@ -37,6 +38,7 @@ export function HeroSection({ language }: HeroSectionProps) {
             <Button 
               size="lg" 
               className="bg-secondary hover:bg-secondary/90 text-white font-semibold px-8 py-6 text-lg shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300"
+              onClick={onSignUpClick}
             >
               {t.hero.ctaPrimary}
               <ArrowRight size={20} weight="bold" className="ml-2" />

@@ -8,9 +8,23 @@
 3. **Community-driven** - Warm, inclusive atmosphere that emphasizes collective growth and "Ekta Hi Bal Hai" (Unity is Strength)
 
 **Complexity Level**: Light Application (multiple features with basic state)
-  - Features landing page, navigation, language switching, responsive design with animated elements - no complex state management or user accounts in this initial phase
+  - Features landing page, navigation, language switching, comprehensive authentication system, multi-step onboarding wizard, and responsive design with animated elements
 
 ## Essential Features
+
+### Authentication System
+- **Functionality**: Complete authentication flow with sign in, sign up, forgot password, and social login options
+- **Purpose**: Secure user access and personalized experience
+- **Trigger**: User clicks "Sign In" or "Sign Up" buttons
+- **Progression**: View auth page → Enter credentials → Validate → Sign in/up → Redirect to onboarding (new users) or dashboard (returning users)
+- **Success criteria**: Smooth authentication with password strength indicator, inline validation, OTP verification for password reset, and JWT token management
+
+### User Onboarding Wizard
+- **Functionality**: Four-step guided onboarding (User Type Selection → Profile Setup → Interests & Preferences → Welcome Screen)
+- **Purpose**: Collect user information to personalize experience and build community
+- **Trigger**: First-time sign up or incomplete profile
+- **Progression**: Select user type → Fill profile details → Choose interests → View welcome screen with confetti → Enter dashboard
+- **Success criteria**: Intuitive multi-step wizard with progress indicator, smooth animations between steps, skip options, and personalized welcome experience
 
 ### Hero Section with Animated Tagline
 - **Functionality**: Eye-catching hero section with gradient background, animated headline, value proposition, and dual CTAs
