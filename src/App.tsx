@@ -10,11 +10,12 @@ import { Dashboard } from './components/Dashboard'
 import { ReviewsBrowser } from './components/ReviewsBrowser'
 import { PricingContainer } from './components/pricing/PricingContainer'
 import { SearchResultsPage, DiscoveryHomepage, BrowseColleges, CollegeDetailPage, CompareColleges } from './components/search-components'
+import { MobileFeaturesDemo } from './components/MobileFeaturesDemo'
 import { Language } from './lib/translations'
 import { useAuth } from './lib/auth'
 import { Toaster } from 'sonner'
 
-type View = 'home' | 'reviews' | 'auth' | 'dashboard' | 'pricing' | 'search' | 'discovery' | 'browse-colleges' | 'college-detail' | 'compare-colleges'
+type View = 'home' | 'reviews' | 'auth' | 'dashboard' | 'pricing' | 'search' | 'discovery' | 'browse-colleges' | 'college-detail' | 'compare-colleges' | 'mobile-demo'
 
 interface ViewParams {
   searchQuery?: string
@@ -146,6 +147,15 @@ function App() {
           collegeIds={viewParams.compareIds}
           onBack={() => setView('browse-colleges')}
         />
+        <Toaster position="top-center" richColors />
+      </>
+    )
+  }
+
+  if (view === 'mobile-demo') {
+    return (
+      <>
+        <MobileFeaturesDemo />
         <Toaster position="top-center" richColors />
       </>
     )
