@@ -8,11 +8,12 @@ import { Footer } from './components/Footer'
 import { AuthContainer } from './components/auth/AuthContainer'
 import { Dashboard } from './components/Dashboard'
 import { ReviewsBrowser } from './components/ReviewsBrowser'
+import { PricingContainer } from './components/pricing/PricingContainer'
 import { Language } from './lib/translations'
 import { useAuth } from './lib/auth'
 import { Toaster } from 'sonner'
 
-type View = 'home' | 'reviews' | 'auth' | 'dashboard'
+type View = 'home' | 'reviews' | 'auth' | 'dashboard' | 'pricing'
 
 function App() {
   const [language, setLanguage] = useKV<Language>('language', 'en')
@@ -64,6 +65,15 @@ function App() {
     )
   }
 
+  if (view === 'pricing') {
+    return (
+      <>
+        <PricingContainer onBack={() => setView('home')} />
+        <Toaster position="top-center" richColors />
+      </>
+    )
+  }
+
   return (
     <>
       <div className="min-h-screen flex flex-col">
@@ -72,6 +82,7 @@ function App() {
           onLanguageToggle={toggleLanguage}
           onSignInClick={() => handleNavClick('auth')}
           onReviewsClick={() => handleNavClick('reviews')}
+          onPricingClick={() => handleNavClick('pricing')}
         />
         <main className="flex-1">
           <HeroSection language={currentLang} onSignUpClick={() => handleNavClick('auth')} />

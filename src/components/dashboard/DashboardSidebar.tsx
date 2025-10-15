@@ -12,10 +12,11 @@ import {
   Crown,
   Sparkle,
   ShieldCheck,
-  GraduationCap
+  GraduationCap,
+  CreditCard
 } from '@phosphor-icons/react'
 
-type DashboardView = 'home' | 'reviews' | 'ai-assistant' | 'circles' | 'saved' | 'settings' | 'profile' | 'moderation' | 'training'
+type DashboardView = 'home' | 'reviews' | 'ai-assistant' | 'circles' | 'saved' | 'settings' | 'profile' | 'moderation' | 'training' | 'subscription'
 
 interface DashboardSidebarProps {
   onNavigate?: () => void
@@ -33,6 +34,7 @@ export function DashboardSidebar({ onNavigate }: DashboardSidebarProps) {
     { id: 'circles', label: 'My Circles', icon: Users },
     { id: 'training', label: 'Training Program', icon: GraduationCap },
     { id: 'saved', label: 'Saved Content', icon: BookmarkSimple },
+    { id: 'subscription', label: 'Subscription', icon: CreditCard },
     { id: 'settings', label: 'Settings', icon: Gear },
   ]
 
@@ -123,7 +125,7 @@ export function DashboardSidebar({ onNavigate }: DashboardSidebarProps) {
             <p className="text-xs text-muted-foreground mb-3">
               Unlock unlimited AI queries and exclusive content
             </p>
-            <Button size="sm" className="w-full" variant="default">
+            <Button size="sm" className="w-full" variant="default" onClick={() => handleNavigate('subscription')}>
               Upgrade Now
             </Button>
           </div>

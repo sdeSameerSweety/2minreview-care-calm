@@ -19,9 +19,10 @@ interface NavbarProps {
   onLanguageToggle: () => void
   onSignInClick?: () => void
   onReviewsClick?: () => void
+  onPricingClick?: () => void
 }
 
-export function Navbar({ language, onLanguageToggle, onSignInClick, onReviewsClick }: NavbarProps) {
+export function Navbar({ language, onLanguageToggle, onSignInClick, onReviewsClick, onPricingClick }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false)
   const t = translations[language]
 
@@ -31,7 +32,7 @@ export function Navbar({ language, onLanguageToggle, onSignInClick, onReviewsCli
     { label: t.nav.aiGuidance, icon: Brain, onClick: undefined },
     { label: t.nav.community, icon: Users, onClick: undefined },
     { label: t.nav.training, icon: GraduationCap, onClick: undefined },
-    { label: t.nav.pricing, icon: CurrencyDollar, onClick: undefined },
+    { label: t.nav.pricing, icon: CurrencyDollar, onClick: onPricingClick },
   ]
 
   return (

@@ -9,8 +9,9 @@ import { MyCircles } from './dashboard/MyCircles'
 import { SavedContent } from './dashboard/SavedContent'
 import { ReviewModeration } from './ReviewModeration'
 import { TrainingContainer } from './training/TrainingContainer'
+import { PricingContainer } from './pricing/PricingContainer'
 
-type DashboardView = 'home' | 'reviews' | 'ai-assistant' | 'circles' | 'saved' | 'settings' | 'profile' | 'moderation' | 'training'
+type DashboardView = 'home' | 'reviews' | 'ai-assistant' | 'circles' | 'saved' | 'settings' | 'profile' | 'moderation' | 'training' | 'subscription'
 
 export function Dashboard() {
   const [currentView] = useKV<DashboardView>('dashboard_view', 'home')
@@ -33,6 +34,8 @@ export function Dashboard() {
         return <ReviewModeration />
       case 'training':
         return <TrainingContainer />
+      case 'subscription':
+        return <PricingContainer initialView="manage" />
       case 'home':
       default:
         return <DashboardHome />
