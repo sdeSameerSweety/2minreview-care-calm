@@ -1,0 +1,8 @@
+export { default as GlobalSearchBar } from './GlobalSearchBar'
+export { default as SearchResultsPage } from './SearchResultsPage'
+export { default as AdvancedSearchModal } from './AdvancedSearchModal'
+export { default as DiscoveryHomepage } from './DiscoveryHomepage'
+export { default as BrowseColleges } from './BrowseColleges'
+export { default as CollegeDetailPage } from './CollegeDetailPage'
+export { default as CompareColleges } from './CompareColleges'
+export { default as SearchSuggestions } from './SearchSuggestions'

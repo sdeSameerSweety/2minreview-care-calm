@@ -11,8 +11,10 @@ import {
   List,
   SignIn,
   UserPlus,
+  Compass,
 } from '@phosphor-icons/react'
 import { Language, translations } from '@/lib/translations'
+import GlobalSearchBar from './search-components/GlobalSearchBar'
 
 interface NavbarProps {
   language: Language
@@ -20,14 +22,17 @@ interface NavbarProps {
   onSignInClick?: () => void
   onReviewsClick?: () => void
   onPricingClick?: () => void
+  onDiscoveryClick?: () => void
+  onSearch?: (query: string) => void
 }
 
-export function Navbar({ language, onLanguageToggle, onSignInClick, onReviewsClick, onPricingClick }: NavbarProps) {
+export function Navbar({ language, onLanguageToggle, onSignInClick, onReviewsClick, onPricingClick, onDiscoveryClick, onSearch }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false)
   const t = translations[language]
 
   const menuItems = [
     { label: t.nav.home, icon: House, onClick: undefined },
+    { label: 'Discover', icon: Compass, onClick: onDiscoveryClick },
     { label: t.nav.reviews, icon: Star, onClick: onReviewsClick },
     { label: t.nav.aiGuidance, icon: Brain, onClick: undefined },
     { label: t.nav.community, icon: Users, onClick: undefined },
@@ -38,12 +43,16 @@ export function Navbar({ language, onLanguageToggle, onSignInClick, onReviewsCli
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
-          <div className="flex items-center gap-2">
+        <div className="flex h-16 items-center justify-between gap-4">
+          <div className="flex items-center gap-2 flex-shrink-0">
             <div className="flex items-center gap-1">
               <span className="text-2xl font-bold text-foreground">2min</span>
               <span className="text-2xl font-bold text-secondary">review</span>
             </div>
+          </div>
+
+          <div className="hidden lg:flex flex-1 max-w-2xl mx-6">
+            {onSearch && <GlobalSearchBar onSearch={onSearch} />}
           </div>
 
           <div className="hidden md:flex items-center gap-6">

@@ -9,15 +9,23 @@ import { AuthContainer } from './components/auth/AuthContainer'
 import { Dashboard } from './components/Dashboard'
 import { ReviewsBrowser } from './components/ReviewsBrowser'
 import { PricingContainer } from './components/pricing/PricingContainer'
+import { SearchResultsPage, DiscoveryHomepage, BrowseColleges, CollegeDetailPage, CompareColleges } from './components/search-components'
 import { Language } from './lib/translations'
 import { useAuth } from './lib/auth'
 import { Toaster } from 'sonner'
 
-type View = 'home' | 'reviews' | 'auth' | 'dashboard' | 'pricing'
+type View = 'home' | 'reviews' | 'auth' | 'dashboard' | 'pricing' | 'search' | 'discovery' | 'browse-colleges' | 'college-detail' | 'compare-colleges'
+
+interface ViewParams {
+  searchQuery?: string
+  collegeId?: string
+  compareIds?: string[]
+}
 
 function App() {
   const [language, setLanguage] = useKV<Language>('language', 'en')
   const [view, setView] = useState<View>('home')
+  const [viewParams, setViewParams] = useState<ViewParams>({})
   const { isAuthenticated } = useAuth()
 
   const toggleLanguage = () => {
@@ -30,12 +38,23 @@ function App() {
     setView('dashboard')
   }
 
-  const handleNavClick = (navView: View) => {
+  const handleNavClick = (navView: View, params?: ViewParams) => {
     if (navView === 'dashboard' && !isAuthenticated) {
       setView('auth')
     } else {
       setView(navView)
+      if (params) setViewParams(params)
     }
+  }
+
+  const handleSearch = (query: string) => {
+    setView('search')
+    setViewParams({ searchQuery: query })
+  }
+
+  const handleNavigate = (targetView: string, params?: any) => {
+    setView(targetView as View)
+    setViewParams(params || {})
   }
 
   if (view === 'auth' && !isAuthenticated) {
@@ -74,6 +93,64 @@ function App() {
     )
   }
 
+  if (view === 'search' && viewParams.searchQuery) {
+    return (
+      <>
+        <SearchResultsPage 
+          query={viewParams.searchQuery} 
+          onBack={() => setView('home')}
+        />
+        <Toaster position="top-center" richColors />
+      </>
+    )
+  }
+
+  if (view === 'discovery') {
+    return (
+      <>
+        <DiscoveryHomepage onNavigate={handleNavigate} />
+        <Toaster position="top-center" richColors />
+      </>
+    )
+  }
+
+  if (view === 'browse-colleges') {
+    return (
+      <>
+        <BrowseColleges
+          onBack={() => setView('discovery')}
+          onCollegeClick={(id) => handleNavigate('college-detail', { collegeId: id })}
+          onCompare={(ids) => handleNavigate('compare-colleges', { compareIds: ids })}
+        />
+        <Toaster position="top-center" richColors />
+      </>
+    )
+  }
+
+  if (view === 'college-detail' && viewParams.collegeId) {
+    return (
+      <>
+        <CollegeDetailPage
+          collegeId={viewParams.collegeId}
+          onBack={() => setView('browse-colleges')}
+        />
+        <Toaster position="top-center" richColors />
+      </>
+    )
+  }
+
+  if (view === 'compare-colleges' && viewParams.compareIds) {
+    return (
+      <>
+        <CompareColleges
+          collegeIds={viewParams.compareIds}
+          onBack={() => setView('browse-colleges')}
+        />
+        <Toaster position="top-center" richColors />
+      </>
+    )
+  }
+
   return (
     <>
       <div className="min-h-screen flex flex-col">
@@ -83,6 +160,8 @@ function App() {
           onSignInClick={() => handleNavClick('auth')}
           onReviewsClick={() => handleNavClick('reviews')}
           onPricingClick={() => handleNavClick('pricing')}
+          onDiscoveryClick={() => handleNavClick('discovery')}
+          onSearch={handleSearch}
         />
         <main className="flex-1">
           <HeroSection language={currentLang} onSignUpClick={() => handleNavClick('auth')} />
