@@ -1,0 +1,10 @@
+# 2minreview Robots.txt
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /dashboard/
+
+Sitemap: https://2minreview.in/sitemap.xml
+
+Crawl-delay: 1

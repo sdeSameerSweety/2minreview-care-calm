@@ -14,12 +14,17 @@ import { MobileFeaturesDemo } from './components/MobileFeaturesDemo'
 import { ConsentBanner } from './components/compliance/ConsentBanner'
 import { PrivacyPolicyPage } from './components/compliance/PrivacyPolicyPage'
 import { SecurityPage } from './components/compliance/SecurityPage'
+import { NotFoundPage } from './components/error/NotFoundPage'
+import { OfflinePage } from './components/error/OfflinePage'
+import { SkipToContent } from './components/accessibility/SkipToContent'
+import { PerformanceMonitor } from './components/performance/PerformanceMonitor'
 import { Language } from './lib/translations'
 import { useAuth } from './lib/auth'
+import { useSEO, getOrganizationSchema, addStructuredData } from './lib/seo'
 import { Toaster } from 'sonner'
 import { generateMockNotifications, Notification } from './lib/notifications'
 
-type View = 'home' | 'reviews' | 'auth' | 'dashboard' | 'pricing' | 'search' | 'discovery' | 'browse-colleges' | 'college-detail' | 'compare-colleges' | 'mobile-demo' | 'privacy-policy' | 'security'
+type View = 'home' | 'reviews' | 'auth' | 'dashboard' | 'pricing' | 'search' | 'discovery' | 'browse-colleges' | 'college-detail' | 'compare-colleges' | 'mobile-demo' | 'privacy-policy' | 'security' | '404' | 'offline'
 
 interface ViewParams {
   searchQuery?: string
@@ -33,6 +38,17 @@ function App() {
   const [viewParams, setViewParams] = useState<ViewParams>({})
   const { isAuthenticated } = useAuth()
   const [notifications, setNotifications] = useKV<Notification[]>('user_notifications', [])
+
+  useSEO({
+    title: '2minreview - India\'s Most Trusted Career Transformation Platform',
+    description: 'Transform your career with authentic reviews, AI-powered guidance, and a supportive community.',
+    url: 'https://2minreview.in',
+    locale: language === 'hi' ? 'hi_IN' : 'en_IN',
+  })
+
+  useEffect(() => {
+    addStructuredData(getOrganizationSchema())
+  }, [])
 
   useEffect(() => {
     if (isAuthenticated && (!notifications || notifications.length === 0)) {
@@ -69,10 +85,37 @@ function App() {
     setViewParams(params || {})
   }
 
+  if (view === '404') {
+    return (
+      <>
+        <SkipToContent />
+        <NotFoundPage 
+          onNavigateHome={() => setView('home')}
+          onSearch={handleSearch}
+        />
+        <PerformanceMonitor />
+        <Toaster position="top-center" richColors />
+      </>
+    )
+  }
+
+  if (view === 'offline') {
+    return (
+      <>
+        <SkipToContent />
+        <OfflinePage onRetry={() => window.location.reload()} />
+        <PerformanceMonitor />
+        <Toaster position="top-center" richColors />
+      </>
+    )
+  }
+
   if (view === 'auth' && !isAuthenticated) {
     return (
       <>
+        <SkipToContent />
         <AuthContainer onAuthComplete={handleAuthComplete} />
+        <PerformanceMonitor />
         <Toaster position="top-center" richColors />
       </>
     )
@@ -81,7 +124,9 @@ function App() {
   if (isAuthenticated || view === 'dashboard') {
     return (
       <>
+        <SkipToContent />
         <Dashboard />
+        <PerformanceMonitor />
         <Toaster position="top-center" richColors />
       </>
     )
@@ -90,7 +135,9 @@ function App() {
   if (view === 'reviews') {
     return (
       <>
+        <SkipToContent />
         <ReviewsBrowser />
+        <PerformanceMonitor />
         <Toaster position="top-center" richColors />
       </>
     )
@@ -99,7 +146,9 @@ function App() {
   if (view === 'pricing') {
     return (
       <>
+        <SkipToContent />
         <PricingContainer onBack={() => setView('home')} />
+        <PerformanceMonitor />
         <Toaster position="top-center" richColors />
       </>
     )
@@ -108,10 +157,12 @@ function App() {
   if (view === 'search' && viewParams.searchQuery) {
     return (
       <>
+        <SkipToContent />
         <SearchResultsPage 
           query={viewParams.searchQuery} 
           onBack={() => setView('home')}
         />
+        <PerformanceMonitor />
         <Toaster position="top-center" richColors />
       </>
     )
@@ -120,7 +171,9 @@ function App() {
   if (view === 'discovery') {
     return (
       <>
+        <SkipToContent />
         <DiscoveryHomepage onNavigate={handleNavigate} />
+        <PerformanceMonitor />
         <Toaster position="top-center" richColors />
       </>
     )
@@ -129,11 +182,13 @@ function App() {
   if (view === 'browse-colleges') {
     return (
       <>
+        <SkipToContent />
         <BrowseColleges
           onBack={() => setView('discovery')}
           onCollegeClick={(id) => handleNavigate('college-detail', { collegeId: id })}
           onCompare={(ids) => handleNavigate('compare-colleges', { compareIds: ids })}
         />
+        <PerformanceMonitor />
         <Toaster position="top-center" richColors />
       </>
     )
@@ -142,10 +197,12 @@ function App() {
   if (view === 'college-detail' && viewParams.collegeId) {
     return (
       <>
+        <SkipToContent />
         <CollegeDetailPage
           collegeId={viewParams.collegeId}
           onBack={() => setView('browse-colleges')}
         />
+        <PerformanceMonitor />
         <Toaster position="top-center" richColors />
       </>
     )
@@ -154,10 +211,12 @@ function App() {
   if (view === 'compare-colleges' && viewParams.compareIds) {
     return (
       <>
+        <SkipToContent />
         <CompareColleges
           collegeIds={viewParams.compareIds}
           onBack={() => setView('browse-colleges')}
         />
+        <PerformanceMonitor />
         <Toaster position="top-center" richColors />
       </>
     )
@@ -166,7 +225,9 @@ function App() {
   if (view === 'mobile-demo') {
     return (
       <>
+        <SkipToContent />
         <MobileFeaturesDemo />
+        <PerformanceMonitor />
         <Toaster position="top-center" richColors />
       </>
     )
@@ -175,7 +236,9 @@ function App() {
   if (view === 'privacy-policy') {
     return (
       <>
+        <SkipToContent />
         <PrivacyPolicyPage onBack={() => setView('home')} />
+        <PerformanceMonitor />
         <Toaster position="top-center" richColors />
       </>
     )
@@ -184,7 +247,9 @@ function App() {
   if (view === 'security') {
     return (
       <>
+        <SkipToContent />
         <SecurityPage onBack={() => setView('home')} />
+        <PerformanceMonitor />
         <Toaster position="top-center" richColors />
       </>
     )
@@ -192,6 +257,7 @@ function App() {
 
   return (
     <>
+      <SkipToContent />
       <div className="min-h-screen flex flex-col">
         <Navbar 
           language={currentLang} 
@@ -202,7 +268,7 @@ function App() {
           onDiscoveryClick={() => handleNavClick('discovery')}
           onSearch={handleSearch}
         />
-        <main className="flex-1">
+        <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
           <HeroSection language={currentLang} onSignUpClick={() => handleNavClick('auth')} />
           <ValueProposition language={currentLang} />
           <SocialProof language={currentLang} />
@@ -210,6 +276,7 @@ function App() {
         <Footer language={currentLang} />
       </div>
       <ConsentBanner />
+      <PerformanceMonitor />
       <Toaster position="top-center" richColors />
     </>
   )
