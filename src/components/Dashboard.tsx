@@ -10,8 +10,11 @@ import { SavedContent } from './dashboard/SavedContent'
 import { ReviewModeration } from './ReviewModeration'
 import { TrainingContainer } from './training/TrainingContainer'
 import { PricingContainer } from './pricing/PricingContainer'
+import { MyInsights } from './analytics/MyInsights'
+import { NotificationCenter } from './notifications/NotificationCenter'
+import { AdminPanel } from './admin/AdminPanel'
 
-type DashboardView = 'home' | 'reviews' | 'ai-assistant' | 'circles' | 'saved' | 'settings' | 'profile' | 'moderation' | 'training' | 'subscription'
+type DashboardView = 'home' | 'reviews' | 'ai-assistant' | 'circles' | 'saved' | 'settings' | 'profile' | 'moderation' | 'training' | 'subscription' | 'analytics' | 'notifications' | 'admin'
 
 export function Dashboard() {
   const [currentView] = useKV<DashboardView>('dashboard_view', 'home')
@@ -36,6 +39,12 @@ export function Dashboard() {
         return <TrainingContainer />
       case 'subscription':
         return <PricingContainer initialView="manage" />
+      case 'analytics':
+        return <MyInsights />
+      case 'notifications':
+        return <NotificationCenter />
+      case 'admin':
+        return <AdminPanel />
       case 'home':
       default:
         return <DashboardHome />

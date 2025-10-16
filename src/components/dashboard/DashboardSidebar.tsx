@@ -13,10 +13,12 @@ import {
   Sparkle,
   ShieldCheck,
   GraduationCap,
-  CreditCard
+  CreditCard,
+  ChartBar,
+  Bell
 } from '@phosphor-icons/react'
 
-type DashboardView = 'home' | 'reviews' | 'ai-assistant' | 'circles' | 'saved' | 'settings' | 'profile' | 'moderation' | 'training' | 'subscription'
+type DashboardView = 'home' | 'reviews' | 'ai-assistant' | 'circles' | 'saved' | 'settings' | 'profile' | 'moderation' | 'training' | 'subscription' | 'analytics' | 'notifications' | 'admin'
 
 interface DashboardSidebarProps {
   onNavigate?: () => void
@@ -29,17 +31,20 @@ export function DashboardSidebar({ onNavigate }: DashboardSidebarProps) {
 
   const navItems = [
     { id: 'home', label: 'Dashboard', icon: House },
+    { id: 'analytics', label: 'My Insights', icon: ChartBar },
     { id: 'reviews', label: 'My Reviews', icon: Star },
     { id: 'ai-assistant', label: 'AI Assistant', icon: Brain },
     { id: 'circles', label: 'My Circles', icon: Users },
     { id: 'training', label: 'Training Program', icon: GraduationCap },
     { id: 'saved', label: 'Saved Content', icon: BookmarkSimple },
     { id: 'subscription', label: 'Subscription', icon: CreditCard },
+    { id: 'notifications', label: 'Notifications', icon: Bell },
     { id: 'settings', label: 'Settings', icon: Gear },
   ]
 
   const adminItems = [
     { id: 'moderation', label: 'Review Moderation', icon: ShieldCheck },
+    { id: 'admin', label: 'Admin Panel', icon: Crown },
   ]
 
   const handleNavigate = (view: DashboardView) => {

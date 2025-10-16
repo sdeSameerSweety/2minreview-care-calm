@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useKV } from '@github/spark/hooks'
 import { Navbar } from './components/Navbar'
 import { HeroSection } from './components/HeroSection'
@@ -14,6 +14,7 @@ import { MobileFeaturesDemo } from './components/MobileFeaturesDemo'
 import { Language } from './lib/translations'
 import { useAuth } from './lib/auth'
 import { Toaster } from 'sonner'
+import { generateMockNotifications, Notification } from './lib/notifications'
 
 type View = 'home' | 'reviews' | 'auth' | 'dashboard' | 'pricing' | 'search' | 'discovery' | 'browse-colleges' | 'college-detail' | 'compare-colleges' | 'mobile-demo'
 
@@ -28,6 +29,13 @@ function App() {
   const [view, setView] = useState<View>('home')
   const [viewParams, setViewParams] = useState<ViewParams>({})
   const { isAuthenticated } = useAuth()
+  const [notifications, setNotifications] = useKV<Notification[]>('user_notifications', [])
+
+  useEffect(() => {
+    if (isAuthenticated && (!notifications || notifications.length === 0)) {
+      setNotifications(generateMockNotifications())
+    }
+  }, [isAuthenticated])
 
   const toggleLanguage = () => {
     setLanguage((current) => current === 'en' ? 'hi' : 'en')
