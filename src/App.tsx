@@ -11,12 +11,15 @@ import { ReviewsBrowser } from './components/ReviewsBrowser'
 import { PricingContainer } from './components/pricing/PricingContainer'
 import { SearchResultsPage, DiscoveryHomepage, BrowseColleges, CollegeDetailPage, CompareColleges } from './components/search-components'
 import { MobileFeaturesDemo } from './components/MobileFeaturesDemo'
+import { ConsentBanner } from './components/compliance/ConsentBanner'
+import { PrivacyPolicyPage } from './components/compliance/PrivacyPolicyPage'
+import { SecurityPage } from './components/compliance/SecurityPage'
 import { Language } from './lib/translations'
 import { useAuth } from './lib/auth'
 import { Toaster } from 'sonner'
 import { generateMockNotifications, Notification } from './lib/notifications'
 
-type View = 'home' | 'reviews' | 'auth' | 'dashboard' | 'pricing' | 'search' | 'discovery' | 'browse-colleges' | 'college-detail' | 'compare-colleges' | 'mobile-demo'
+type View = 'home' | 'reviews' | 'auth' | 'dashboard' | 'pricing' | 'search' | 'discovery' | 'browse-colleges' | 'college-detail' | 'compare-colleges' | 'mobile-demo' | 'privacy-policy' | 'security'
 
 interface ViewParams {
   searchQuery?: string
@@ -168,6 +171,24 @@ function App() {
       </>
     )
   }
+  
+  if (view === 'privacy-policy') {
+    return (
+      <>
+        <PrivacyPolicyPage onBack={() => setView('home')} />
+        <Toaster position="top-center" richColors />
+      </>
+    )
+  }
+  
+  if (view === 'security') {
+    return (
+      <>
+        <SecurityPage onBack={() => setView('home')} />
+        <Toaster position="top-center" richColors />
+      </>
+    )
+  }
 
   return (
     <>
@@ -188,6 +209,7 @@ function App() {
         </main>
         <Footer language={currentLang} />
       </div>
+      <ConsentBanner />
       <Toaster position="top-center" richColors />
     </>
   )

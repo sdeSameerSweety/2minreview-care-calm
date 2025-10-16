@@ -15,6 +15,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { SecuritySettings } from '@/components/security/SecuritySettings'
+import { PrivacySettings } from '@/components/compliance/PrivacySettings'
 import { toast } from 'sonner'
 
 interface NotificationSettings {
@@ -93,10 +95,11 @@ export function SettingsPage() {
       </div>
 
       <Tabs defaultValue="account" className="space-y-4">
-        <TabsList className="grid w-full grid-cols-5">
+        <TabsList className="grid w-full grid-cols-7">
           <TabsTrigger value="account">Account</TabsTrigger>
-          <TabsTrigger value="notifications">Notifications</TabsTrigger>
+          <TabsTrigger value="security">Security</TabsTrigger>
           <TabsTrigger value="privacy">Privacy</TabsTrigger>
+          <TabsTrigger value="notifications">Notifications</TabsTrigger>
           <TabsTrigger value="language">Language</TabsTrigger>
           <TabsTrigger value="subscription">Subscription</TabsTrigger>
         </TabsList>
@@ -122,64 +125,17 @@ export function SettingsPage() {
               </div>
             </CardContent>
           </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>Change Password</CardTitle>
-              <CardDescription>Ensure your account stays secure</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="current-password">Current Password</Label>
-                <Input
-                  id="current-password"
-                  type="password"
-                  value={currentPassword}
-                  onChange={(e) => setCurrentPassword(e.target.value)}
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="new-password">New Password</Label>
-                <Input
-                  id="new-password"
-                  type="password"
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="confirm-password">Confirm New Password</Label>
-                <Input
-                  id="confirm-password"
-                  type="password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                />
-              </div>
-
-              <Button onClick={handlePasswordChange}>Update Password</Button>
-            </CardContent>
-          </Card>
-
-          <Card className="border-destructive/50">
-            <CardHeader>
-              <CardTitle className="text-destructive">Danger Zone</CardTitle>
-              <CardDescription>Irreversible actions</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button variant="destructive" className="w-full">
-                Delete Account
-              </Button>
-              <p className="text-xs text-muted-foreground mt-2">
-                This action cannot be undone. All your data will be permanently deleted.
-              </p>
-            </CardContent>
-          </Card>
+        </TabsContent>
+        
+        <TabsContent value="security" className="space-y-4">
+          <SecuritySettings />
+        </TabsContent>
+        
+        <TabsContent value="privacy" className="space-y-4">
+          <PrivacySettings />
         </TabsContent>
 
-        <TabsContent value="notifications" className="space-y-4">
+        <TabsContent value="notifications" className="space-y-4" style={{ display: 'block' }}>
           <Card>
             <CardHeader>
               <CardTitle>Notification Preferences</CardTitle>
@@ -277,83 +233,7 @@ export function SettingsPage() {
           </Card>
         </TabsContent>
 
-        <TabsContent value="privacy" className="space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle>Privacy Settings</CardTitle>
-              <CardDescription>Control who can see your information</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="space-y-2">
-                <Label>Profile Visibility</Label>
-                <Select
-                  value={privacy?.profileVisibility}
-                  onValueChange={(value) => updatePrivacy('profileVisibility', value)}
-                >
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="public">Public - Anyone can view</SelectItem>
-                    <SelectItem value="connections">Connections Only</SelectItem>
-                    <SelectItem value="private">Private - Only me</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
 
-              <Separator />
-
-              <div className="space-y-4">
-                <h4 className="font-medium">What others can see</h4>
-
-                <div className="flex items-center justify-between">
-                  <Label>Email Address</Label>
-                  <Switch
-                    checked={privacy?.showEmail}
-                    onCheckedChange={(checked) => updatePrivacy('showEmail', checked)}
-                  />
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <Label>Location</Label>
-                  <Switch
-                    checked={privacy?.showLocation}
-                    onCheckedChange={(checked) => updatePrivacy('showLocation', checked)}
-                  />
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <Label>Education History</Label>
-                  <Switch
-                    checked={privacy?.showEducation}
-                    onCheckedChange={(checked) => updatePrivacy('showEducation', checked)}
-                  />
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <Label>Skills & Interests</Label>
-                  <Switch
-                    checked={privacy?.showSkills}
-                    onCheckedChange={(checked) => updatePrivacy('showSkills', checked)}
-                  />
-                </div>
-              </div>
-
-              <Separator />
-
-              <div className="space-y-2">
-                <h4 className="font-medium">Data & Privacy</h4>
-                <p className="text-sm text-muted-foreground">
-                  We comply with India's Digital Personal Data Protection Act (DPDP) 2023
-                </p>
-                <div className="flex gap-2 mt-3">
-                  <Button variant="outline" size="sm">Download My Data</Button>
-                  <Button variant="outline" size="sm">Data Deletion Request</Button>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
 
         <TabsContent value="language" className="space-y-4">
           <Card>
